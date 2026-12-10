@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, waLink } from '../data/site';
+
+const gallery = [
+  { src: '/images/portfolio/evento-02.webp', alt: 'Gravação comercial em estúdio com teleprompter acoplado à câmera' },
+  { src: '/images/portfolio/evento-03.webp', alt: 'Teleprompter em tripé dolly diante de palco iluminado no Rio' },
+  { src: '/images/portfolio/evento-01.webp', alt: 'Teleprompter montado com câmera e monitor Full HD em estúdio' },
+  { src: '/images/portfolio/evento-04.webp', alt: 'Set comercial com monitor superior e teleprompter calibrado' },
+  { src: '/images/portfolio/evento-05.webp', alt: 'Bastidores de gravação com operação ao vivo de teleprompter' },
+  { src: '/images/portfolio/evento-06.webp', alt: 'Montagem de teleprompter para evento corporativo no RJ' },
+  { src: '/images/portfolio/evento-07.webp', alt: 'Operação técnica de teleprompter em produção audiovisual' },
+  { src: '/images/portfolio/evento-08.webp', alt: 'Equipamento de teleprompter posicionado em set no Rio de Janeiro' },
+  { src: '/images/portfolio/evento-09.webp', alt: 'Preparação de roteiro e calibração de teleprompter antes da gravação' },
+  { src: '/images/portfolio/evento-10.webp', alt: 'Sistema de teleprompter em estúdio profissional no Rio' },
+  { src: '/images/portfolio/evento-11.webp', alt: 'Teleprompter operando em evento com múltiplas câmeras' },
+  { src: '/images/portfolio/evento-12.webp', alt: 'Montagem finalizada de teleprompter para captação audiovisual' },
+];
+
+const allClients = Array.from({ length: 18 }, (_, i) => ({
+  src: `/images/clientes/cliente-${String(i + 1).padStart(2, '0')}.webp`,
+  alt: `Logo de cliente atendido pela Teleprompter Rio ${i + 1}`,
+}));
+---
+
+<BaseLayout
+  title="Portfólio e Clientes | Teleprompter Rio"
+  description="Fotos reais de gravações comerciais, programas de TV, shows e eventos corporativos operados pela Teleprompter Rio no Rio de Janeiro."
+  canonicalPath="/portfolio/"
+  breadcrumbs={[
+    { name: 'Início', url: `${SITE.domain}/` },
+    { name: 'Portfólio', url: `${SITE.domain}/portfolio/` },
+  ]}
+>
+  <section class="section section--dark" style="padding-top: 56px; padding-bottom: 64px;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Início</a><span aria-hidden="true">/</span><span>Portfólio</span>
+      </nav>
+      <span class="eyebrow">Produções reais</span>
+      <h1 style="font-size: clamp(2.1rem, 4vw, 3.1rem); margin-bottom: 18px;">
+        Portfólio de gravações e eventos no Rio
+      </h1>
+      <p class="section-lead" style="margin-bottom: 26px;">
+        Registros reais dos nossos kits operando em estúdios comerciais, programas musicais, sets de cinema e convenções corporativas.
+      </p>
+      <a
+        class="btn btn--primary"
+        href={waLink('Olá! Vi o portfólio no site e gostaria de orçamento para minha produção.')}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Solicitar orçamento
+      </a>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container grid-3">
+      {gallery.map((img) => (
+        <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-light); background: #fff;">
+          <img
+            src={img.src}
+            alt={img.alt}
+            width="480"
+            height="360"
+            loading="lazy"
+            style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover;"
+          />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container">
+      <span class="eyebrow">Marcas e produtoras</span>
+      <h2 class="section-title" style="margin-bottom: 28px;">Clientes atendidos</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px;">
+        {allClients.map((c) => (
+          <div style="border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 14px; display: flex; align-items: center; justify-content: center; min-height: 82px; background: #fff;">
+            <img src={c.src} alt={c.alt} width="140" height="60" loading="lazy" style="max-height: 48px; width: auto; object-fit: contain;" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

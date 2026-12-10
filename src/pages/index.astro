@@ -1,0 +1,547 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { SITE, SERVICES, PORTFOLIO_ITEMS, HOME_FAQS, waLink } from '../data/site';
+
+const clientLogos = Array.from({ length: 12 }, (_, i) => ({
+  src: `/images/clientes/cliente-${String(i + 1).padStart(2, '0')}.webp`,
+  alt: `Cliente atendido pela Teleprompter Rio ${i + 1}`,
+}));
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: HOME_FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.a,
+    },
+  })),
+};
+
+const steps = [
+  {
+    num: '01',
+    title: 'Briefing rápido',
+    desc: 'Você informa data, local no Rio, tipo de produção (palco, câmera ou show) e quantidade de pontos.',
+  },
+  {
+    num: '02',
+    title: 'Indicação do kit',
+    desc: 'Definimos se o ideal é teleprompter presidencial, de chão (dog house) ou acoplado à câmera.',
+  },
+  {
+    num: '03',
+    title: 'Entrega e montagem',
+    desc: 'Nossa equipe chega antes da gravação ou abertura do evento, monta, passa cabos e calibra brilho.',
+  },
+  {
+    num: '04',
+    title: 'Teste e ensaio',
+    desc: 'Ajustamos tamanho de fonte, contraste e distância de leitura com o orador ou diretor de fotografia.',
+  },
+  {
+    num: '05',
+    title: 'Operação ao vivo',
+    desc: 'O operador acompanha o ritmo exato da fala e faz alterações de roteiro em tempo real.',
+  },
+];
+---
+
+<BaseLayout
+  title="Aluguel de Teleprompter no Rio de Janeiro com Operador | Teleprompter Rio"
+  description="Locação de teleprompter profissional no Rio de Janeiro. Teleprompter presidencial, de chão e para câmera com entrega, montagem, monitores Full HD e operador."
+  canonicalPath="/"
+  extraSchemas={[faqSchema]}
+>
+  <!-- 1. HERO (100svh) -->
+  <section class="section section--dark hero-section">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Locação profissional no Rio de Janeiro</span>
+        <h1 class="hero-title">
+          Aluguel de teleprompter no Rio de Janeiro, com operador
+        </h1>
+        <p class="hero-lead">
+          Equipamentos profissionais de teleprompter (teleponto) para eventos corporativos, palestras, shows e gravações em estúdio. Nós levamos, montamos, testamos e operamos ao vivo no ritmo da sua fala.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            class="btn btn--primary"
+            href={waLink('Olá! Gostaria de solicitar orçamento de teleprompter no Rio de Janeiro.')}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Chamar no WhatsApp
+          </a>
+          <a class="btn btn--secondary-dark" href="#orcamento">
+            Pedir orçamento
+          </a>
+        </div>
+
+        <div class="trust-strip">
+          <span>Operador incluso</span>
+          <span>Monitores Full HD</span>
+          <span>Rio e Niterói · {SITE.phoneDisplay}</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img
+          src="/images/portfolio/evento-02.webp"
+          alt="Teleprompter profissional acoplado em câmera durante gravação comercial em estúdio no Rio de Janeiro"
+          width="720"
+          height="960"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. TIPOS DE SERVIÇO -->
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Soluções por cenário</span>
+        <h2 class="section-title">Teleprompters para cada necessidade</h2>
+        <p class="section-lead">
+          Escolha o modelo adequado para palco, púlpito, show ou set de filmagem — todos os kits acompanham operador técnico e entrega no local.
+        </p>
+      </div>
+
+      <div class="grid-4" style="margin-top: 36px;">
+        {SERVICES.map((srv) => (
+          <a class="flat-card service-card" href={srv.slug}>
+            <div class="service-thumb">
+              <img src={srv.image} alt={srv.imageAlt} width="400" height="280" loading="lazy" />
+            </div>
+            <h3>{srv.shortTitle}</h3>
+            <p>{srv.summary}</p>
+            <span class="service-link">Ver detalhes →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PORTFÓLIO REAL -->
+  <section class="section section--white">
+    <div class="container">
+      <div class="portfolio-head">
+        <div>
+          <span class="eyebrow">Operação comprovada</span>
+          <h2 class="section-title">Bastidores e produções reais no RJ</h2>
+          <p class="section-lead">
+            Sets comerciais, programas de TV, palcos musicais e eventos corporativos operados pela nossa equipe.
+          </p>
+        </div>
+        <a class="btn btn--secondary-light" href="/portfolio/">Ver portfólio completo</a>
+      </div>
+
+      <div class="grid-3" style="margin-top: 36px;">
+        {PORTFOLIO_ITEMS.map((item) => (
+          <div class="portfolio-item">
+            <img src={item.src} alt={item.alt} width="480" height="360" loading="lazy" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. POR QUE COM A TELEPROMPTER RIO + CLIENTES -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="grid-2" style="align-items: start; gap: 48px;">
+        <div>
+          <span class="eyebrow">Diferencial operacional</span>
+          <h2 class="section-title">Por que escolher a Teleprompter Rio</h2>
+          <p class="section-lead" style="margin-bottom: 28px;">
+            Nascemos da rotina real de diretores de fotografia e palcos ao vivo: equipamento revisado, leitura confortável e operador preparado para imprevistos.
+          </p>
+
+          <div class="diff-list">
+            <div class="diff-row">
+              <h3>Acompanhamento orgânico da fala</h3>
+              <p>O operador segue pausas, ênfases e improviso do orador sem engessar a apresentação.</p>
+            </div>
+            <div class="diff-row">
+              <h3>Edição de roteiro ao vivo</h3>
+              <p>Ajustes de texto, cortes ou troca de ordem de falas são feitos em segundos no set ou backstage.</p>
+            </div>
+            <div class="diff-row">
+              <h3>Logística ponta a ponta</h3>
+              <p>Levamos, montamos, testamos com antecedência e retiramos ao final — sem dor de cabeça para a produção.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="eyebrow">Confiança no mercado</span>
+          <h2 class="section-title">Alguns de nossos clientes</h2>
+          <div class="clients-grid">
+            {clientLogos.map((logo) => (
+              <div class="client-cell">
+                <img src={logo.src} alt={logo.alt} width="140" height="64" loading="lazy" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. COMO FUNCIONA (Editorial Timeline + Visual) -->
+  <section class="section section--paper">
+    <div class="container">
+      <div class="grid-2" style="align-items: center; gap: 48px;">
+        <div>
+          <span class="eyebrow">Processo sem atrito</span>
+          <h2 class="section-title">Como funciona a locação</h2>
+          <div class="timeline-list" style="margin-top: 24px;">
+            {steps.map((st) => (
+              <div class="timeline-row">
+                <span class="step-num">{st.num}</span>
+                <div>
+                  <h3>{st.title}</h3>
+                  <p>{st.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="process-visual">
+          <img
+            src="/images/portfolio/evento-05.webp"
+            alt="Operação técnica de teleprompter ao vivo nos bastidores no Rio de Janeiro"
+            width="640"
+            height="480"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <!-- TABELA COMPARATIVA GEO -->
+      <div class="compare-wrap">
+        <span class="eyebrow">Guia rápido de escolha</span>
+        <h2 class="section-title" style="margin-bottom: 20px;">Presidencial, de chão ou de câmera: qual escolher?</h2>
+        <div class="table-scroll">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Modelo de teleprompter</th>
+                <th>Indicação principal</th>
+                <th>Posicionamento</th>
+                <th>Operador</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Presidencial</strong></td>
+                <td>Palestras, convenções, congressos e púlpitos</td>
+                <td>Par de espelhos finos à frente do orador</td>
+                <td>Incluso ao vivo</td>
+              </tr>
+              <tr>
+                <td><strong>De Chão (Dog House)</strong></td>
+                <td>Shows musicais, apresentadores e palcos abertos</td>
+                <td>Gabinete angulado no piso na boca de cena</td>
+                <td>Incluso ao vivo</td>
+              </tr>
+              <tr>
+                <td><strong>Para Câmera</strong></td>
+                <td>Comerciais, cursos, YouTube e vídeos institucionais</td>
+                <td>Acoplado direto na lente (DSLR, mirrorless, cinema)</td>
+                <td>Incluso no set</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ COMERCIAL -->
+  <section class="section section--white">
+    <div class="container" style="max-width: 880px;">
+      <span class="eyebrow">Perguntas frequentes</span>
+      <h2 class="section-title" style="margin-bottom: 28px;">Dúvidas sobre aluguel no RJ</h2>
+
+      <div class="faq-list">
+        {HOME_FAQS.map((item) => (
+          <details class="faq-item">
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CTA FINAL + FORMULÁRIO DIRETO -->
+  <section class="section section--dark" id="orcamento">
+    <div class="container">
+      <div class="grid-2" style="align-items: center; gap: 44px;">
+        <div>
+          <span class="eyebrow">Atendimento direto</span>
+          <h2 class="section-title">Peça seu orçamento para o Rio</h2>
+          <p class="section-lead" style="margin-bottom: 24px;">
+            Envie a data, o bairro ou local do evento e o tipo de uso. Respondemos rapidamente pelo WhatsApp oficial {SITE.phoneDisplay}.
+          </p>
+          <img
+            src="/images/portfolio/evento-06.webp"
+            alt="Montagem de teleprompter preparada para evento corporativo no Rio de Janeiro"
+            width="600"
+            height="420"
+            loading="lazy"
+            style="border-radius: var(--radius-md); border: 1px solid var(--border-dark); width: 100%; aspect-ratio: 16 / 10; object-fit: cover;"
+          />
+        </div>
+
+        <div>
+          <QuoteForm heading="Dados da sua produção" />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-section {
+    min-height: calc(100svh - 74px);
+    display: flex;
+    align-items: center;
+    padding: 48px 0 56px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 44px;
+    align-items: center;
+  }
+  .hero-title {
+    font-size: clamp(2.2rem, 4.2vw, 3.45rem);
+    margin-bottom: 20px;
+    color: #ffffff;
+  }
+  .hero-lead {
+    font-size: 1.12rem;
+    color: var(--ink-light-muted);
+    max-width: 54ch;
+    margin-bottom: 30px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .trust-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-dark);
+    font-size: 0.9rem;
+    color: var(--ink-light-muted);
+  }
+  .hero-visual img {
+    width: 100%;
+    max-height: 560px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-dark);
+  }
+
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+  }
+  .service-thumb {
+    margin-bottom: 16px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .service-thumb img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .service-card h3 {
+    font-size: 1.16rem;
+    margin-bottom: 10px;
+  }
+  .service-card p {
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+    margin-bottom: 16px;
+    flex: 1;
+  }
+  .service-link {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+
+  .portfolio-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+  }
+  .portfolio-item {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--bg-light);
+  }
+  .portfolio-item img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .diff-list {
+    display: grid;
+    gap: 20px;
+  }
+  .diff-row {
+    padding-top: 16px;
+    border-top: 1px solid var(--border-dark);
+  }
+  .diff-row h3 {
+    font-size: 1.16rem;
+    margin-bottom: 6px;
+    color: #ffffff;
+  }
+  .diff-row p {
+    font-size: 0.94rem;
+    color: var(--ink-light-muted);
+  }
+
+  .clients-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .client-cell {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 76px;
+  }
+  .client-cell img {
+    max-height: 46px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .timeline-list {
+    display: grid;
+    gap: 18px;
+  }
+  .timeline-row {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 14px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-light);
+    align-items: start;
+  }
+  .timeline-row h3 {
+    font-size: 1.16rem;
+    margin-bottom: 4px;
+  }
+  .timeline-row p {
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+  }
+  .step-num {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--accent);
+    padding-top: 2px;
+  }
+  .process-visual img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-light);
+  }
+
+  .compare-wrap {
+    margin-top: 64px;
+    padding-top: 48px;
+    border-top: 1px solid var(--border-light);
+  }
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    background: var(--surface-light);
+  }
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.94rem;
+  }
+  .compare-table th,
+  .compare-table td {
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .compare-table th {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    color: var(--ink-dark);
+    background: rgba(0, 122, 82, 0.06);
+  }
+  .compare-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 12px;
+  }
+  .faq-item {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 18px 22px;
+    background: var(--bg-light);
+  }
+  .faq-item summary {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq-item p {
+    margin-top: 10px;
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 860px) {
+    .hero-section {
+      min-height: auto;
+      padding: 40px 0 56px;
+    }
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

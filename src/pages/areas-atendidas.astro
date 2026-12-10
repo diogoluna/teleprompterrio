@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { SITE, waLink } from '../data/site';
+
+const regions = [
+  {
+    name: 'Barra da Tijuca & Recreio',
+    desc: 'Centros de convenções (como Riocentro), hotéis corporativos, produtoras de vídeo e estúdios.',
+  },
+  {
+    name: 'Zona Sul',
+    desc: 'Botafogo, Copacabana, Ipanema, Leblon, Flamengo e Gávea — eventos em hotéis, teatros e sets em locação.',
+  },
+  {
+    name: 'Centro do Rio',
+    desc: 'Auditórios empresariais, instituições financeiras, tribunais, teatros e sedes corporativas.',
+  },
+  {
+    name: 'Zona Norte & Zona Oeste',
+    desc: 'Gravações externas, estúdios independentes, eventos universitários e produções musicais.',
+  },
+  {
+    name: 'Niterói & São Gonçalo',
+    desc: 'Eventos corporativos, gravações institucionais e palcos culturais na Região Leste Fluminense.',
+  },
+  {
+    name: 'Região Metropolitana e Interior',
+    desc: 'Consulte nossa disponibilidade logística para Duque de Caxias, Nova Iguaçu, Petrópolis e Região dos Lagos.',
+  },
+];
+---
+
+<BaseLayout
+  title="Áreas Atendidas no Rio de Janeiro | Teleprompter Rio"
+  description="Aluguel de teleprompter com operador na Barra da Tijuca, Zona Sul, Centro, Zona Norte, Niterói e Região Metropolitana do Rio de Janeiro."
+  canonicalPath="/areas-atendidas/"
+  breadcrumbs={[
+    { name: 'Início', url: `${SITE.domain}/` },
+    { name: 'Áreas atendidas', url: `${SITE.domain}/areas-atendidas/` },
+  ]}
+>
+  <section class="section section--dark" style="padding-top: 56px; padding-bottom: 64px;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Início</a><span aria-hidden="true">/</span><span>Áreas atendidas</span>
+      </nav>
+      <span class="eyebrow">Cobertura logística no RJ</span>
+      <h1 style="font-size: clamp(2.1rem, 4vw, 3.1rem); margin-bottom: 18px;">
+        Atendimento em todo o Rio de Janeiro e Região Metropolitana
+      </h1>
+      <p class="section-lead" style="margin-bottom: 26px;">
+        Nossa equipe vai até o seu estúdio, hotel, auditório ou casa de shows com equipamento completo, montagem antecipada e retirada ao final.
+      </p>
+      <a
+        class="btn btn--primary"
+        href={waLink('Olá! Gostaria de confirmar disponibilidade de teleprompter para meu bairro/região no RJ.')}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Consultar disponibilidade
+      </a>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container grid-3">
+      {regions.map((r) => (
+        <div class="flat-card">
+          <h2 style="font-size: 1.25rem; margin-bottom: 10px;">{r.name}</h2>
+          <p style="color: var(--ink-muted); font-size: 0.95rem;">{r.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container" style="max-width: 820px;">
+      <QuoteForm heading="Informe o local e a data do seu evento" />
+    </div>
+  </section>
+</BaseLayout>

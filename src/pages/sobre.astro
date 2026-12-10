@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { SITE, waLink } from '../data/site';
+---
+
+<BaseLayout
+  title="Sobre a Teleprompter Rio | Locação e Operação no RJ"
+  description="Conheça a Teleprompter Rio: empresa especializada em locação de teleprompter com operador técnico no Rio de Janeiro para sets, TV, shows e eventos."
+  canonicalPath="/sobre/"
+  breadcrumbs={[
+    { name: 'Início', url: `${SITE.domain}/` },
+    { name: 'Sobre', url: `${SITE.domain}/sobre/` },
+  ]}
+>
+  <section class="section section--dark" style="padding-top: 56px; padding-bottom: 64px;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Início</a><span aria-hidden="true">/</span><span>Sobre a Teleprompter Rio</span>
+      </nav>
+      <span class="eyebrow">Quem está por trás da operação</span>
+      <h1 style="font-size: clamp(2.1rem, 4vw, 3.1rem); margin-bottom: 18px;">
+        Sobre a Teleprompter Rio
+      </h1>
+      <p class="section-lead">
+        Nascemos da necessidade real de diretores de fotografia e produtores de eventos no Rio de Janeiro por equipamentos robustos, logística pontual e operadores técnicos qualificados.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container grid-2" style="align-items: center; gap: 40px;">
+      <div>
+        <h2 class="section-title" style="font-size: 1.9rem;">Do set de filmagem ao palco ao vivo</h2>
+        <p style="color: var(--ink-muted); margin-bottom: 16px;">
+          Em uma gravação comercial ou convenção corporativa, o teleprompter não pode ser um ponto de atrito. Cada minuto de estúdio ou palco custa caro — por isso entregamos o kit completo já revisado, com monitores Full HD, espelhos ópticos limpos e operador presencial.
+        </p>
+        <p style="color: var(--ink-muted); margin-bottom: 24px;">
+          Atendemos produtoras audiovisuais, emissoras, agências de eventos, artistas e empresas em todo o Rio de Janeiro, Niterói e Região Metropolitana.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a
+            class="btn btn--primary"
+            href={waLink('Olá! Gostaria de falar com a equipe da Teleprompter Rio.')}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Falar no WhatsApp ({SITE.phoneDisplay})
+          </a>
+          <a class="btn btn--secondary-light" href={SITE.instagram} target="_blank" rel="noopener noreferrer">
+            Instagram @teleprompterrio
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <img
+          src="/images/portfolio/evento-01.webp"
+          alt="Equipamento da Teleprompter Rio montado em estúdio de gravação"
+          width="640"
+          height="480"
+          style="border-radius: var(--radius-md); border: 1px solid var(--border-light); width: 100%; aspect-ratio: 4/3; object-fit: cover;"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container" style="max-width: 820px;">
+      <QuoteForm heading="Fale com nossa equipe" />
+    </div>
+  </section>
+</BaseLayout>

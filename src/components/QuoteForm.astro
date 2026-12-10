@@ -1,0 +1,195 @@
+---
+import { SITE, waLink } from '../data/site';
+
+interface Props {
+  defaultService?: string;
+  heading?: string;
+}
+
+const {
+  defaultService = 'Teleprompter para Câmera e Gravação',
+  heading = 'Orçamento rápido no WhatsApp',
+} = Astro.props;
+
+const options = [
+  {
+    label: 'Presidencial (Palco)',
+    active: defaultService.includes('Presidencial'),
+    msg: 'Olá! Gostaria de orçamento para Teleprompter Presidencial no Rio de Janeiro.',
+  },
+  {
+    label: 'De Chão (Dog House)',
+    active: defaultService.includes('Chão'),
+    msg: 'Olá! Preciso de orçamento para Teleprompter de Chão (Dog House) no Rio de Janeiro.',
+  },
+  {
+    label: 'Câmera / Estúdio',
+    active: defaultService.includes('Gravação') || defaultService.includes('Câmera'),
+    msg: 'Olá! Quero orçamento de Teleprompter para Gravação com Câmera no Rio de Janeiro.',
+  },
+  {
+    label: 'Evento Corporativo',
+    active: defaultService.includes('Evento'),
+    msg: 'Olá! Gostaria de orçamento de Teleprompter para Evento Corporativo no Rio de Janeiro.',
+  },
+];
+
+const initialMsg = options.find((o) => o.active)?.msg || options[2].msg;
+---
+
+<div class="wa-concierge">
+  <span class="wa-badge">Atendimento direto · Rio de Janeiro</span>
+  <h3>{heading}</h3>
+  <p class="wa-sub">
+    Sem formulários longos. Selecione o formato da sua produção e fale direto com nossa equipe técnica no WhatsApp.
+  </p>
+
+  <div class="wa-chips" role="group" aria-label="Selecionar tipo de teleprompter">
+    {options.map((opt) => (
+      <button
+        type="button"
+        class={`wa-chip ${opt.active ? 'is-active' : ''}`}
+        data-msg={opt.msg}
+      >
+        {opt.label}
+      </button>
+    ))}
+  </div>
+
+  <div class="wa-cta-group">
+    <a
+      id="wa-dynamic-cta"
+      class="btn btn--primary wa-main-btn"
+      href={waLink(initialMsg)}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      Chamar no WhatsApp · {SITE.phoneDisplay}
+    </a>
+
+    <a class="btn btn--secondary-light wa-call-btn" href={`tel:${SITE.phoneRaw}`}>
+      Ligar agora: {SITE.phoneDisplay}
+    </a>
+  </div>
+
+  <ul class="wa-guarantees">
+    <li>Operador técnico, entrega e montagem inclusos</li>
+    <li>Equipamentos Full HD revisados para palco e estúdio</li>
+    <li>Atendimento em todo o Rio, Niterói e Região Metropolitana</li>
+  </ul>
+</div>
+
+<style>
+  .wa-concierge {
+    background: var(--surface-light);
+    color: var(--ink-dark);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+  }
+  .wa-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .wa-concierge h3 {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+  }
+  .wa-sub {
+    color: var(--ink-muted);
+    font-size: 0.96rem;
+    margin-bottom: 22px;
+  }
+  .wa-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .wa-chip {
+    background: var(--bg-light);
+    color: var(--ink-dark);
+    border: 1px solid rgba(17, 20, 26, 0.14);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s var(--ease-studio);
+  }
+  .wa-chip:hover {
+    border-color: var(--accent);
+  }
+  .wa-chip.is-active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  .wa-cta-group {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .wa-main-btn {
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 1.02rem;
+  }
+  .wa-call-btn {
+    width: 100%;
+  }
+  .wa-guarantees {
+    list-style: none;
+    margin: 0;
+    padding: 20px 0 0;
+    border-top: 1px solid var(--border-light);
+    display: grid;
+    gap: 8px;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+  .wa-guarantees li {
+    padding-left: 18px;
+    position: relative;
+  }
+  .wa-guarantees li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+  @media (max-width: 720px) {
+    .wa-concierge {
+      padding: 24px;
+    }
+  }
+</style>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.wa-chip');
+  const cta = document.getElementById('wa-dynamic-cta') as HTMLAnchorElement | null;
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      chips.forEach((c) => c.classList.remove('is-active'));
+      chip.classList.add('is-active');
+      const msg = chip.dataset.msg || '';
+      if (cta && msg) {
+        cta.href = `https://wa.me/5521965910574?text=${encodeURIComponent(msg)}`;
+      }
+    });
+  });
+</script>

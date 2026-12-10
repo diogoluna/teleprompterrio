@@ -1,0 +1,32 @@
+# Teleprompter Rio - Canonical 301, HSTS, Legacy WP Redirects & Cache
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1. Forcar HTTPS e remover www (301 permanente)
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\.teleprompterrio\.com\.br$ [NC]
+RewriteRule ^(.*)$ https://teleprompterrio.com.br/$1 [R=301,L]
+
+# 2. Redirects legados do WordPress (?p=1 e ?cat=1)
+RewriteCond %{QUERY_STRING} (^|&)(p|cat)=1(&|$) [NC]
+RewriteRule ^$ https://teleprompterrio.com.br/? [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType image/avif "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 year"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+</IfModule>
+
+ErrorDocument 404 /404.html

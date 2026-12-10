@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, waLink } from '../data/site';
+---
+
+<BaseLayout
+  title="Página não encontrada | Teleprompter Rio"
+  description="A página solicitada não foi encontrada. Acesse as soluções de locação de teleprompter no Rio de Janeiro ou fale pelo WhatsApp."
+  canonicalPath="/404.html"
+>
+  <section class="section section--dark" style="padding: 96px 0;">
+    <div class="container" style="max-width: 680px;">
+      <span class="eyebrow">Erro 404</span>
+      <h1 style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 16px;">Página não encontrada</h1>
+      <p class="section-lead" style="margin-bottom: 28px;">
+        O endereço acessado não existe ou foi atualizado. Você pode voltar para a página inicial ou solicitar orçamento direto no WhatsApp.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+        <a class="btn btn--primary" href="/">Voltar ao início</a>
+        <a
+          class="btn btn--secondary-dark"
+          href={waLink('Olá! Gostaria de solicitar orçamento de teleprompter no Rio de Janeiro.')}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp ({SITE.phoneDisplay})
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

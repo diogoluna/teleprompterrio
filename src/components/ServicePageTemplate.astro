@@ -1,0 +1,216 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import QuoteForm from './QuoteForm.astro';
+import { SITE, waLink } from '../data/site';
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  title: string;
+  metaDescription: string;
+  canonicalPath: string;
+  breadcrumbName: string;
+  eyebrow: string;
+  h1: string;
+  lead: string;
+  image: string;
+  imageAlt: string;
+  idealForTitle: string;
+  idealForItems: string[];
+  includedItems: string[];
+  faqs: FaqItem[];
+  waMessage: string;
+  serviceNameSchema: string;
+}
+
+const {
+  title,
+  metaDescription,
+  canonicalPath,
+  breadcrumbName,
+  eyebrow,
+  h1,
+  lead,
+  image,
+  imageAlt,
+  idealForTitle,
+  idealForItems,
+  includedItems,
+  faqs,
+  waMessage,
+  serviceNameSchema,
+} = Astro.props;
+
+const serviceSchema = {
+  '@type': 'Service',
+  name: serviceNameSchema,
+  provider: { '@id': `${SITE.domain}/#organization` },
+  areaServed: SITE.areaServed.map((name) => ({ '@type': 'Place', name })),
+  description: metaDescription,
+  serviceType: breadcrumbName,
+};
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={metaDescription}
+  canonicalPath={canonicalPath}
+  breadcrumbs={[
+    { name: 'Início', url: `${SITE.domain}/` },
+    { name: breadcrumbName, url: `${SITE.domain}${canonicalPath}` },
+  ]}
+  extraSchemas={[serviceSchema, faqSchema]}
+>
+  <section class="section section--dark" style="padding-top: 56px; padding-bottom: 72px;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Início</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{breadcrumbName}</span>
+      </nav>
+
+      <div class="service-hero-grid">
+        <div>
+          <span class="eyebrow">{eyebrow}</span>
+          <h1 style="font-size: clamp(2.1rem, 4vw, 3.15rem); margin-bottom: 18px;">{h1}</h1>
+          <p class="section-lead" style="margin-bottom: 28px;">{lead}</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <a class="btn btn--primary" href={waLink(waMessage)} target="_blank" rel="noopener noreferrer">
+              Solicitar orçamento no WhatsApp
+            </a>
+            <a class="btn btn--secondary-dark" href="#orcamento">Preencher pedido rápido</a>
+          </div>
+        </div>
+
+        <div class="service-hero-media">
+          <img src={image} alt={imageAlt} width="720" height="540" loading="eager" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container grid-2">
+      <div class="flat-card">
+        <span class="eyebrow">Aplicações reais</span>
+        <h2 style="font-size: 1.55rem; margin-bottom: 16px;">{idealForTitle}</h2>
+        <ul class="check-list">
+          {idealForItems.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="flat-card">
+        <span class="eyebrow">Operação completa</span>
+        <h2 style="font-size: 1.55rem; margin-bottom: 16px;">O que está incluso na diária</h2>
+        <ul class="check-list">
+          {includedItems.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container" style="max-width: 860px;">
+      <span class="eyebrow">Dúvidas frequentes</span>
+      <h2 class="section-title" style="margin-bottom: 28px;">Perguntas sobre {breadcrumbName.toLowerCase()}</h2>
+      <div class="faq-list">
+        {faqs.map((item) => (
+          <details class="faq-item">
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" id="orcamento">
+    <div class="container" style="max-width: 820px;">
+      <QuoteForm defaultService={breadcrumbName} heading={`Orçamento: ${breadcrumbName}`} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .service-hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .service-hero-media img {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-dark);
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .check-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+    color: var(--ink-muted);
+  }
+  .check-list li {
+    padding-left: 22px;
+    position: relative;
+  }
+  .check-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+  .faq-list {
+    display: grid;
+    gap: 12px;
+  }
+  .faq-item {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 18px 22px;
+    background: var(--bg-light);
+  }
+  .faq-item summary {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq-item p {
+    margin-top: 12px;
+    color: var(--ink-muted);
+    font-size: 0.96rem;
+  }
+  @media (max-width: 860px) {
+    .service-hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

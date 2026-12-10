@@ -1,0 +1,324 @@
+---
+import '../styles/global.css';
+import { SITE, waLink } from '../data/site';
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  extraSchemas?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath = '/',
+  breadcrumbs = [{ name: 'Início', url: `${SITE.domain}/` }],
+  extraSchemas = [],
+} = Astro.props;
+
+const canonicalUrl = `${SITE.domain}${canonicalPath}`;
+
+const baseGraph: Record<string, unknown>[] = [
+  {
+    '@type': 'ProfessionalService',
+    '@id': `${SITE.domain}/#organization`,
+    name: SITE.name,
+    url: `${SITE.domain}/`,
+    telephone: SITE.phoneRaw,
+    logo: {
+      '@type': 'ImageObject',
+      url: SITE.logoUrl,
+    },
+    image: `${SITE.domain}/images/portfolio/evento-02.webp`,
+    description:
+      'Aluguel de teleprompter (teleponto) profissional no Rio de Janeiro com operador técnico, entrega, montagem e ensaio para eventos corporativos, palestras, shows e gravações.',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: SITE.city,
+      addressRegion: SITE.region,
+      addressCountry: 'BR',
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: -22.9068,
+      longitude: -43.1729,
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: SITE.phoneRaw,
+      contactType: 'sales',
+      areaServed: 'BR',
+      availableLanguage: ['Portuguese'],
+    },
+    knowsAbout: [
+      'Aluguel de Teleprompter',
+      'Aluguel de Teleponto',
+      'Teleprompter Presidencial',
+      'Teleprompter de Chão Dog House',
+      'Teleprompter para Câmera',
+      'Operador de Teleprompter',
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Locação de Teleprompter no Rio de Janeiro',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Teleprompter Presidencial',
+            url: `${SITE.domain}/teleprompter-presidencial/`,
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Teleprompter de Chão (Dog House)',
+            url: `${SITE.domain}/teleprompter-de-chao/`,
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Teleprompter para Câmera e Gravação',
+            url: `${SITE.domain}/teleprompter-para-gravacao/`,
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Operador de Teleprompter Especializado',
+            url: `${SITE.domain}/operador-de-teleprompter/`,
+          },
+        },
+      ],
+    },
+    areaServed: SITE.areaServed.map((name) => ({ '@type': 'Place', name })),
+    sameAs: [SITE.instagram],
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE.domain}/#website`,
+    url: `${SITE.domain}/`,
+    name: SITE.name,
+    inLanguage: 'pt-BR',
+    publisher: { '@id': `${SITE.domain}/#organization` },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    inLanguage: 'pt-BR',
+    isPartOf: { '@id': `${SITE.domain}/#website` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalUrl}#breadcrumbs`,
+    itemListElement: breadcrumbs.map((b, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: b.name,
+      item: b.url,
+    })),
+  },
+  ...extraSchemas,
+];
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': baseGraph,
+});
+
+const navItems = [
+  { label: 'Eventos', href: '/teleprompter-para-eventos/' },
+  { label: 'Presidencial', href: '/teleprompter-presidencial/' },
+  { label: 'De Chão', href: '/teleprompter-de-chao/' },
+  { label: 'Gravação', href: '/teleprompter-para-gravacao/' },
+  { label: 'Preços', href: '/quanto-custa-teleprompter/' },
+  { label: 'Sobre', href: '/sobre/' },
+];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:image" content={`${SITE.domain}/images/portfolio/evento-02.webp`} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-logo" href="/" aria-label="Teleprompter Rio - Página inicial">
+          <img
+            src="/images/brand/Ativo-1-768x127.png"
+            alt="Teleprompter Rio"
+            width="180"
+            height="30"
+          />
+        </a>
+
+        <nav class="nav-links" id="site-nav" aria-label="Navegação principal">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              aria-current={canonicalPath === item.href ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="header-cta">
+          <a class="btn btn--secondary-dark" href="/orcamento/">Orçamento</a>
+          <a
+            class="btn btn--primary"
+            href={waLink('Olá! Gostaria de solicitar um orçamento de teleprompter no Rio de Janeiro.')}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp
+          </a>
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            id="nav-toggle-btn"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo-principal">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div style="display: inline-flex; background: rgba(255, 255, 255, 0.96); padding: 7px 12px; border-radius: 6px; margin-bottom: 16px;">
+              <img
+                src="/images/brand/Ativo-1-768x127.png"
+                alt="Teleprompter Rio"
+                width="170"
+                height="28"
+              />
+            </div>
+            <p style="max-width: 34ch; font-size: 0.92rem;">
+              Locação de teleprompter profissional no Rio de Janeiro, Niterói e Região Metropolitana. Todos os kits vão com entrega, montagem e operador técnico.
+            </p>
+          </div>
+
+          <div>
+            <div class="footer-title">Soluções</div>
+            <ul class="footer-list">
+              <li><a href="/teleprompter-presidencial/">Teleprompter Presidencial</a></li>
+              <li><a href="/teleprompter-de-chao/">Teleprompter de Chão</a></li>
+              <li><a href="/teleprompter-para-gravacao/">Teleprompter para Câmera</a></li>
+              <li><a href="/teleprompter-para-eventos/">Teleprompter para Eventos</a></li>
+              <li><a href="/operador-de-teleprompter/">Operador Especializado</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-title">Informações</div>
+            <ul class="footer-list">
+              <li><a href="/quanto-custa-teleprompter/">Quanto custa alugar</a></li>
+              <li><a href="/areas-atendidas/">Áreas atendidas no RJ</a></li>
+              <li><a href="/portfolio/">Portfólio de produções</a></li>
+              <li><a href="/sobre/">Sobre a Teleprompter Rio</a></li>
+              <li><a href="/orcamento/">Solicitar orçamento</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-title">Contato Direto</div>
+            <ul class="footer-list">
+              <li>
+                <a
+                  href={waLink('Olá! Vim pelo site e gostaria de falar sobre locação de teleprompter.')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp: {SITE.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a href={`tel:${SITE.phoneRaw}`}>Telefone: {SITE.phoneDisplay}</a>
+              </li>
+              <li>
+                <a href={SITE.instagram} target="_blank" rel="noopener noreferrer">
+                  Instagram @teleprompterrio
+                </a>
+              </li>
+              <li>Rio de Janeiro, RJ</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© {new Date().getFullYear()} {SITE.name}. Todos os direitos reservados.</span>
+          <span>Atendimento para eventos, estúdios, TV e produções corporativas no RJ.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('nav-toggle-btn');
+      const nav = document.getElementById('site-nav');
+      if (btn && nav) {
+        btn.addEventListener('click', () => {
+          const open = nav.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', String(open));
+        });
+      }
+    </script>
+  </body>
+</html>

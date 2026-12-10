@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Solicitar Orçamento de Teleprompter no RJ | Teleprompter Rio"
+  description="Peça um orçamento rápido de aluguel de teleprompter no Rio de Janeiro. Atendimento direto por WhatsApp e formulário estruturado."
+  canonicalPath="/orcamento/"
+  breadcrumbs={[
+    { name: 'Início', url: `${SITE.domain}/` },
+    { name: 'Orçamento', url: `${SITE.domain}/orcamento/` },
+  ]}
+>
+  <section class="section section--dark" style="padding-top: 56px; padding-bottom: 76px;">
+    <div class="container" style="max-width: 840px;">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Início</a><span aria-hidden="true">/</span><span>Orçamento</span>
+      </nav>
+      <span class="eyebrow">Atendimento direto</span>
+      <h1 style="font-size: clamp(2rem, 3.8vw, 2.9rem); margin-bottom: 14px;">
+        Solicite seu orçamento no Rio de Janeiro
+      </h1>
+      <p class="section-lead" style="margin-bottom: 32px;">
+        Informe o tipo de uso, data e local. Todos os kits incluem entrega, montagem, monitores Full HD e operador técnico.
+      </p>
+
+      <QuoteForm heading="Dados da sua produção" />
+    </div>
+  </section>
+</BaseLayout>
