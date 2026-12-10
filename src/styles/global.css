@@ -15,11 +15,11 @@
   --accent-hover: #006141;
   --accent-bright: #22d396;
   --accent-tint: rgba(0, 122, 82, 0.08);
-  --border-light: rgba(17, 20, 26, 0.1);
-  --border-dark: rgba(244, 243, 239, 0.12);
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --border-light: rgba(17, 20, 26, 0.12);
+  --border-dark: rgba(244, 243, 239, 0.14);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
   --ease-studio: cubic-bezier(0.16, 1, 0.3, 1);
   --container-max: 1200px;
 }

@@ -23,28 +23,28 @@ const faqSchema = {
 const steps = [
   {
     num: '01',
-    title: 'Briefing rápido',
-    desc: 'Você informa data, local no Rio, tipo de produção (palco, câmera ou show) e quantidade de pontos.',
+    title: 'Briefing objetivo',
+    desc: 'Você informa a data, o local no Rio de Janeiro e o formato da captação ou palco.',
   },
   {
     num: '02',
-    title: 'Indicação do kit',
-    desc: 'Definimos se o ideal é teleprompter presidencial, de chão (dog house) ou acoplado à câmera.',
+    title: 'Escolha do kit',
+    desc: 'Indicamos o conjunto exato entre presidencial, de chão ou acoplado à câmera.',
   },
   {
     num: '03',
-    title: 'Entrega e montagem',
-    desc: 'Nossa equipe chega antes da gravação ou abertura do evento, monta, passa cabos e calibra brilho.',
+    title: 'Montagem antecipada',
+    desc: 'Chegamos antes da equipe de luz e som para posicionar os espelhos e passar cabos.',
   },
   {
     num: '04',
-    title: 'Teste e ensaio',
-    desc: 'Ajustamos tamanho de fonte, contraste e distância de leitura com o orador ou diretor de fotografia.',
+    title: 'Ajuste de leitura',
+    desc: 'Calibramos tamanho de fonte e distância confortável direto com quem vai falar.',
   },
   {
     num: '05',
     title: 'Operação ao vivo',
-    desc: 'O operador acompanha o ritmo exato da fala e faz alterações de roteiro em tempo real.',
+    desc: 'O técnico conduz o texto no tempo real da fala e edita alterações na hora.',
   },
 ];
 ---
@@ -59,12 +59,12 @@ const steps = [
   <section class="section section--dark hero-section">
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow">Locação profissional no Rio de Janeiro</span>
+        <span class="eyebrow">Locação no Rio de Janeiro</span>
         <h1 class="hero-title">
           Aluguel de teleprompter no Rio de Janeiro, com operador
         </h1>
         <p class="hero-lead">
-          Equipamentos profissionais de teleprompter (teleponto) para eventos corporativos, palestras, shows e gravações em estúdio. Nós levamos, montamos, testamos e operamos ao vivo no ritmo da sua fala.
+          Equipamentos de teleprompter (teleponto) para eventos corporativos e gravações em estúdio. Nossa equipe entrega, monta no local e opera ao vivo no ritmo de quem fala.
         </p>
 
         <div class="hero-actions">
@@ -77,12 +77,12 @@ const steps = [
             Chamar no WhatsApp
           </a>
           <a class="btn btn--secondary-dark" href="#orcamento">
-            Pedir orçamento
+            Ver opções de kit
           </a>
         </div>
 
         <div class="trust-strip">
-          <span>Operador incluso</span>
+          <span>Operador presencial incluso</span>
           <span>Monitores Full HD</span>
           <span>Rio e Niterói · {SITE.phoneDisplay}</span>
         </div>
@@ -100,49 +100,49 @@ const steps = [
     </div>
   </section>
 
-  <!-- 2. TIPOS DE SERVIÇO -->
+  <!-- 2. TIPOS DE SERVIÇO (Editorial Hairline Grid) -->
   <section class="section section--paper">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Soluções por cenário</span>
+        <span class="eyebrow">Equipamentos</span>
         <h2 class="section-title">Teleprompters para cada necessidade</h2>
         <p class="section-lead">
-          Escolha o modelo adequado para palco, púlpito, show ou set de filmagem — todos os kits acompanham operador técnico e entrega no local.
+          Escolha o modelo certo para púlpito, palco aberto ou câmera de estúdio. Todos os kits vão completos com operador técnico.
         </p>
       </div>
 
-      <div class="grid-4" style="margin-top: 36px;">
+      <div class="editorial-services" style="margin-top: 40px;">
         {SERVICES.map((srv) => (
-          <a class="flat-card service-card" href={srv.slug}>
+          <a class="editorial-service-col" href={srv.slug}>
             <div class="service-thumb">
               <img src={srv.image} alt={srv.imageAlt} width="400" height="280" loading="lazy" />
             </div>
             <h3>{srv.shortTitle}</h3>
             <p>{srv.summary}</p>
-            <span class="service-link">Ver detalhes →</span>
+            <span class="service-link">Ver especificações →</span>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 3. PORTFÓLIO REAL -->
+  <!-- 3. PORTFÓLIO REAL (Asymmetric Contact Sheet) -->
   <section class="section section--white">
     <div class="container">
       <div class="portfolio-head">
         <div>
-          <span class="eyebrow">Operação comprovada</span>
-          <h2 class="section-title">Bastidores e produções reais no RJ</h2>
+          <span class="eyebrow">Em operação no RJ</span>
+          <h2 class="section-title">Bastidores e produções reais</h2>
           <p class="section-lead">
-            Sets comerciais, programas de TV, palcos musicais e eventos corporativos operados pela nossa equipe.
+            Sets de publicidade, programas musicais na TV e convenções corporativas operadas pela nossa equipe.
           </p>
         </div>
         <a class="btn btn--secondary-light" href="/portfolio/">Ver portfólio completo</a>
       </div>
 
-      <div class="grid-3" style="margin-top: 36px;">
-        {PORTFOLIO_ITEMS.map((item) => (
-          <div class="portfolio-item">
+      <div class="contact-sheet" style="margin-top: 36px;">
+        {PORTFOLIO_ITEMS.map((item, idx) => (
+          <div class={`sheet-shot ${idx < 2 ? 'sheet-shot--lead' : ''}`}>
             <img src={item.src} alt={item.alt} width="480" height="360" loading="lazy" />
           </div>
         ))}
@@ -150,35 +150,35 @@ const steps = [
     </div>
   </section>
 
-  <!-- 4. POR QUE COM A TELEPROMPTER RIO + CLIENTES -->
+  <!-- 4. NO SET E NO PALCO + CLIENTES -->
   <section class="section section--dark">
     <div class="container">
       <div class="grid-2" style="align-items: start; gap: 48px;">
         <div>
-          <span class="eyebrow">Diferencial operacional</span>
+          <span class="eyebrow">No set e no palco</span>
           <h2 class="section-title">Por que escolher a Teleprompter Rio</h2>
           <p class="section-lead" style="margin-bottom: 28px;">
-            Nascemos da rotina real de diretores de fotografia e palcos ao vivo: equipamento revisado, leitura confortável e operador preparado para imprevistos.
+            Nascemos da rotina de diretores de fotografia e palcos ao vivo: equipamento revisado, leitura confortável e operador pronto para mudanças de última hora.
           </p>
 
           <div class="diff-list">
             <div class="diff-row">
-              <h3>Acompanhamento orgânico da fala</h3>
-              <p>O operador segue pausas, ênfases e improviso do orador sem engessar a apresentação.</p>
+              <h3>Acompanhamento no tempo da fala</h3>
+              <p>O operador acompanha pausas e improvisos do orador sem engessar a apresentação.</p>
             </div>
             <div class="diff-row">
-              <h3>Edição de roteiro ao vivo</h3>
-              <p>Ajustes de texto, cortes ou troca de ordem de falas são feitos em segundos no set ou backstage.</p>
+              <h3>Edição de roteiro na hora</h3>
+              <p>Cortes de texto ou troca de ordem dos palestrantes acontecem em segundos direto no set.</p>
             </div>
             <div class="diff-row">
-              <h3>Logística ponta a ponta</h3>
-              <p>Levamos, montamos, testamos com antecedência e retiramos ao final — sem dor de cabeça para a produção.</p>
+              <h3>Chegada antes da produção</h3>
+              <p>Levamos, montamos, testamos e retiramos ao final para a equipe focar apenas na gravação.</p>
             </div>
           </div>
         </div>
 
         <div>
-          <span class="eyebrow">Confiança no mercado</span>
+          <span class="eyebrow">Quem já gravou conosco</span>
           <h2 class="section-title">Alguns de nossos clientes</h2>
           <div class="clients-grid">
             {clientLogos.map((logo) => (
@@ -192,12 +192,12 @@ const steps = [
     </div>
   </section>
 
-  <!-- 5. COMO FUNCIONA (Editorial Timeline + Visual) -->
+  <!-- 5. PASSO A PASSO + TABELA COMPARATIVA GEO -->
   <section class="section section--paper">
     <div class="container">
       <div class="grid-2" style="align-items: center; gap: 48px;">
         <div>
-          <span class="eyebrow">Processo sem atrito</span>
+          <span class="eyebrow">Passo a passo</span>
           <h2 class="section-title">Como funciona a locação</h2>
           <div class="timeline-list" style="margin-top: 24px;">
             {steps.map((st) => (
@@ -223,9 +223,8 @@ const steps = [
         </div>
       </div>
 
-      <!-- TABELA COMPARATIVA GEO -->
       <div class="compare-wrap">
-        <span class="eyebrow">Guia rápido de escolha</span>
+        <span class="eyebrow">Guia de escolha</span>
         <h2 class="section-title" style="margin-bottom: 20px;">Presidencial, de chão ou de câmera: qual escolher?</h2>
         <div class="table-scroll">
           <table class="compare-table">
@@ -240,20 +239,20 @@ const steps = [
             <tbody>
               <tr>
                 <td><strong>Presidencial</strong></td>
-                <td>Palestras, convenções, congressos e púlpitos</td>
-                <td>Par de espelhos finos à frente do orador</td>
+                <td>Palestras e convenções em auditório</td>
+                <td>Par de espelhos finos à frente do púlpito</td>
                 <td>Incluso ao vivo</td>
               </tr>
               <tr>
                 <td><strong>De Chão (Dog House)</strong></td>
-                <td>Shows musicais, apresentadores e palcos abertos</td>
+                <td>Shows musicais e apresentadores de palco</td>
                 <td>Gabinete angulado no piso na boca de cena</td>
                 <td>Incluso ao vivo</td>
               </tr>
               <tr>
                 <td><strong>Para Câmera</strong></td>
-                <td>Comerciais, cursos, YouTube e vídeos institucionais</td>
-                <td>Acoplado direto na lente (DSLR, mirrorless, cinema)</td>
+                <td>Comerciais de TV e vídeos corporativos</td>
+                <td>Acoplado direto na lente da câmera</td>
                 <td>Incluso no set</td>
               </tr>
             </tbody>
@@ -280,19 +279,19 @@ const steps = [
     </div>
   </section>
 
-  <!-- 7. CTA FINAL + FORMULÁRIO DIRETO -->
+  <!-- 7. CTA FINAL DIRETO NO WHATSAPP -->
   <section class="section section--dark" id="orcamento">
     <div class="container">
       <div class="grid-2" style="align-items: center; gap: 44px;">
         <div>
-          <span class="eyebrow">Atendimento direto</span>
-          <h2 class="section-title">Peça seu orçamento para o Rio</h2>
+          <span class="eyebrow">Orçamento sem atrito</span>
+          <h2 class="section-title">Reserve seu kit no Rio de Janeiro</h2>
           <p class="section-lead" style="margin-bottom: 24px;">
-            Envie a data, o bairro ou local do evento e o tipo de uso. Respondemos rapidamente pelo WhatsApp oficial {SITE.phoneDisplay}.
+            Informe a data e o local pelo WhatsApp oficial {SITE.phoneDisplay}. Confirmamos disponibilidade e indicamos a montagem ideal em minutos.
           </p>
           <img
             src="/images/portfolio/evento-06.webp"
-            alt="Montagem de teleprompter preparada para evento corporativo no Rio de Janeiro"
+            alt="Câmera ARRI com teleprompter montado em set de gravação no Rio de Janeiro"
             width="600"
             height="420"
             loading="lazy"
@@ -301,7 +300,7 @@ const steps = [
         </div>
 
         <div>
-          <QuoteForm heading="Dados da sua produção" />
+          <QuoteForm heading="Chame direto no WhatsApp" />
         </div>
       </div>
     </div>
@@ -355,10 +354,21 @@ const steps = [
     border: 1px solid var(--border-dark);
   }
 
-  .service-card {
+  /* Editorial Hairline Services (no generic SaaS boxes) */
+  .editorial-services {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .editorial-service-col {
     display: flex;
     flex-direction: column;
-    padding: 20px;
+    padding-top: 18px;
+    border-top: 2px solid var(--ink-dark);
+    transition: border-color 0.25s var(--ease-studio);
+  }
+  .editorial-service-col:hover {
+    border-top-color: var(--accent);
   }
   .service-thumb {
     margin-bottom: 16px;
@@ -369,15 +379,19 @@ const steps = [
     width: 100%;
     aspect-ratio: 16 / 10;
     object-fit: cover;
+    transition: transform 0.35s var(--ease-studio);
   }
-  .service-card h3 {
+  .editorial-service-col:hover .service-thumb img {
+    transform: scale(1.03);
+  }
+  .editorial-service-col h3 {
     font-size: 1.16rem;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
-  .service-card p {
+  .editorial-service-col p {
     font-size: 0.92rem;
     color: var(--ink-muted);
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     flex: 1;
   }
   .service-link {
@@ -387,6 +401,7 @@ const steps = [
     color: var(--accent);
   }
 
+  /* Asymmetric Contact Sheet Portfolio */
   .portfolio-head {
     display: flex;
     flex-wrap: wrap;
@@ -394,16 +409,27 @@ const steps = [
     align-items: flex-end;
     gap: 20px;
   }
-  .portfolio-item {
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-md);
+  .contact-sheet {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .sheet-shot {
+    border-radius: var(--radius-sm);
     overflow: hidden;
+    border: 1px solid var(--border-light);
     background: var(--bg-light);
   }
-  .portfolio-item img {
+  .sheet-shot--lead {
+    grid-column: span 2;
+  }
+  .sheet-shot img {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+  }
+  .sheet-shot--lead img {
+    aspect-ratio: 16 / 10;
   }
 
   .diff-list {
@@ -427,7 +453,7 @@ const steps = [
   .clients-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    gap: 10px;
     margin-top: 24px;
   }
   .client-cell {
@@ -535,6 +561,14 @@ const steps = [
     font-size: 0.95rem;
   }
 
+  @media (max-width: 1024px) {
+    .editorial-services {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .contact-sheet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
   @media (max-width: 860px) {
     .hero-section {
       min-height: auto;
@@ -542,6 +576,15 @@ const steps = [
     }
     .hero-grid {
       grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .editorial-services,
+    .contact-sheet {
+      grid-template-columns: 1fr;
+    }
+    .sheet-shot--lead {
+      grid-column: span 1;
     }
   }
 </style>
