@@ -1,8 +1,11 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
+const isGhPages = process.env.GITHUB_PAGES === 'true';
+
 export default defineConfig({
-  site: 'https://teleprompterrio.com.br',
+  site: isGhPages ? 'https://diogoluna.github.io' : 'https://teleprompterrio.com.br',
+  base: isGhPages ? '/teleprompterrio' : '/',
   trailingSlash: 'always',
   compressHTML: true,
   integrations: [
