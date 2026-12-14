@@ -223,10 +223,10 @@ p {
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: rgba(10, 13, 18, 0.92);
+  background-color: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border-dark);
-  color: var(--ink-light);
+  border-bottom: 1px solid var(--border-light);
+  color: var(--ink-dark);
 }
 .header-inner {
   display: flex;
@@ -238,25 +238,24 @@ p {
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  background-color: rgba(255, 255, 255, 0.96);
-  padding: 6px 12px;
-  border-radius: var(--radius-sm);
+  flex-shrink: 0;
 }
 .brand-logo img {
-  height: 30px;
+  height: 32px;
   width: auto;
+  display: block;
 }
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 22px;
   font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--ink-light-muted);
+  font-weight: 600;
+  color: var(--ink-muted);
 }
 .nav-links a:hover,
 .nav-links a[aria-current="page"] {
-  color: #ffffff;
+  color: var(--ink-dark);
 }
 .header-cta {
   display: flex;
@@ -266,8 +265,8 @@ p {
 .nav-toggle {
   display: none;
   background: transparent;
-  border: 1px solid var(--border-dark);
-  color: var(--ink-light);
+  border: 1px solid var(--border-light);
+  color: var(--ink-dark);
   padding: 8px 10px;
   border-radius: var(--radius-sm);
   cursor: pointer;
@@ -324,9 +323,9 @@ p {
 
 /* Footer */
 .site-footer {
-  background-color: #07090d;
-  color: var(--ink-light-muted);
-  border-top: 1px solid var(--border-dark);
+  background-color: var(--bg-light);
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border-light);
   padding: 64px 0 36px;
 }
 .footer-grid {
@@ -334,10 +333,10 @@ p {
   grid-template-columns: 1.4fr 1fr 1fr 1fr;
   gap: 36px;
   padding-bottom: 40px;
-  border-bottom: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-light);
 }
 .footer-title {
-  color: var(--ink-light);
+  color: var(--ink-dark);
   font-family: 'Outfit', sans-serif;
   font-size: 0.95rem;
   font-weight: 700;
@@ -352,7 +351,7 @@ p {
   font-size: 0.9rem;
 }
 .footer-list a:hover {
-  color: #ffffff;
+  color: var(--accent);
 }
 .footer-bottom {
   display: flex;
@@ -389,9 +388,9 @@ p {
     top: 74px;
     left: 0;
     right: 0;
-    background: var(--bg-dark);
+    background: #ffffff;
     padding: 20px 24px 28px;
-    border-bottom: 1px solid var(--border-dark);
+    border-bottom: 1px solid var(--border-light);
     align-items: flex-start;
     gap: 16px;
   }
