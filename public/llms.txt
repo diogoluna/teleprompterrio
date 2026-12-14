@@ -19,5 +19,6 @@
 - [Áreas atendidas no RJ](https://teleprompterrio.com.br/areas-atendidas/): Rio de Janeiro (Barra da Tijuca, Zona Sul, Centro, Zona Norte, Zona Oeste), Niterói e Região Metropolitana.
 - [Portfólio de produções](https://teleprompterrio.com.br/portfolio/): Registros reais de sets comerciais, TV, shows e eventos corporativos.
 - [Sobre a Teleprompter Rio](https://teleprompterrio.com.br/sobre/): Origem operacional com diretores de fotografia e atendimento a produtoras e empresas.
+- [Software Próprio de Teleprompter](https://teleprompterrio.com.br/software/): Sistema proprietário usado pela equipe técnica no set e palco (offline, 2ª tela sincronizada, espelhamento independente, marcações e cores por orador).
 - WhatsApp e Telefone oficial: +55 21 96591-0574 (https://wa.me/5521965910574)
 - Instagram oficial: https://www.instagram.com/teleprompterrio/
