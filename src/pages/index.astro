@@ -290,6 +290,33 @@ const steps = [
           </div>
         </div>
       </div>
+
+      <div class="software-spotlight">
+        <div class="sw-copy">
+          <span class="eyebrow">Diferencial exclusivo de operação</span>
+          <h2 class="section-title" style="font-size: clamp(1.65rem, 2.8vw, 2.25rem); margin-bottom: 12px;">
+            Operação em software próprio, sem depender de apps de loja
+          </h2>
+          <p class="section-lead" style="margin-bottom: 20px;">
+            Desenvolvemos nosso próprio sistema de teleprompter para eliminar travamentos no set e no palco: roda 100% offline, sincroniza 2ª tela em tempo real e edita falas com cores por orador em segundos.
+          </p>
+          <a class="btn btn--primary" href="/software/">Conhecer o software próprio →</a>
+        </div>
+        <div class="sw-pillars">
+          <div class="sw-card">
+            <strong>100% Offline no set</strong>
+            <span>Funciona sem internet em teatros, estúdios e externas.</span>
+          </div>
+          <div class="sw-card">
+            <strong>2ª tela independente</strong>
+            <span>Espelhamento separado entre operador e vidro óptico 70/30.</span>
+          </div>
+          <div class="sw-card">
+            <strong>Marcações & cores</strong>
+            <span>Salto instantâneo por palestrante e edição ao vivo.</span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -794,10 +821,46 @@ const steps = [
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-dark);
   }
+  .software-spotlight {
+    margin-top: 48px;
+    padding: 36px;
+    background: linear-gradient(135deg, rgba(0, 122, 82, 0.14), rgba(18, 23, 32, 0.95));
+    border: 1px solid rgba(34, 211, 150, 0.32);
+    border-radius: var(--radius-md);
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .sw-pillars {
+    display: grid;
+    gap: 12px;
+  }
+  .sw-card {
+    background: rgba(10, 13, 18, 0.72);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    display: grid;
+    gap: 4px;
+  }
+  .sw-card strong {
+    color: var(--accent-bright);
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+  }
+  .sw-card span {
+    color: var(--ink-light-muted);
+    font-size: 0.88rem;
+  }
   @media (max-width: 860px) {
     .eng-panel {
       grid-template-columns: 1fr;
       padding: 22px;
+    }
+    .software-spotlight {
+      grid-template-columns: 1fr;
+      padding: 24px;
     }
   }
 </style>
