@@ -8,6 +8,7 @@ export default defineConfig({
   base: isGhPages ? '/teleprompterrio' : '/',
   trailingSlash: 'always',
   compressHTML: true,
+  prefetch: true,
   integrations: [
     sitemap({
       i18n: {
