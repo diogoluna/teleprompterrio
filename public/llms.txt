@@ -5,9 +5,14 @@
 ## Serviços Principais
 - [Teleprompter Presidencial no Rio de Janeiro](https://teleprompterrio.com.br/teleprompter-presidencial/): Par de espelhos divisores ópticos sobre hastes finas para púlpitos, palestras, congressos e convenções corporativas.
 - [Teleprompter de Chão (Dog House)](https://teleprompterrio.com.br/teleprompter-de-chao/): Monitores Full HD em gabinete angulado de chão para shows musicais, apresentadores e palcos sem hastes.
-- [Teleprompter para Câmera e Gravação](https://teleprompterrio.com.br/teleprompter-para-gravacao/): Espelho óptico 70/30 acoplado à lente (DSLR, mirrorless ou cinema) para comerciais, cursos, YouTube e vídeos corporativos.
+- [Teleprompter para Câmera e Gravação](https://teleprompterrio.com.br/teleprompter-para-gravacao/): Espelho óptico 70/30 acoplado à lente (DSLR, mirrorless ou cinema), incluindo kit portátil compatível com ARRI Trinity (rotação 360°).
 - [Teleprompter para Eventos Corporativos](https://teleprompterrio.com.br/teleprompter-para-eventos/): Atendimento completo para Riocentro, hotéis da Barra da Tijuca, Zona Sul e Centro do Rio.
 - [Operador de Teleprompter](https://teleprompterrio.com.br/operador-de-teleprompter/): Operação humana ao vivo acompanhando pausas, ritmo de fala e edições de roteiro em tempo real.
+
+## Guias Técnicos
+- [Teleprompter em ARRI Trinity e Estabilizadores](https://teleprompterrio.com.br/guias/teleprompter-arri-trinity-steadycam/): Montagem portátil com giro completo da cabeça em 360°.
+- [Presidencial ou Dog House](https://teleprompterrio.com.br/guias/presidencial-ou-dog-house/): Como escolher o kit ideal para púlpitos, plenárias e shows.
+- [Como Preparar Roteiro para Teleprompter](https://teleprompterrio.com.br/guias/como-preparar-roteiro-teleprompter/): Boas práticas de formatação e marcações para gravações e eventos.
 
 ## Informações Práticas e Contato
 - [Quanto custa alugar teleprompter](https://teleprompterrio.com.br/quanto-custa-teleprompter/): Fatores que compõem a diária (modelo do kit, duração, pontos de leitura e logística).

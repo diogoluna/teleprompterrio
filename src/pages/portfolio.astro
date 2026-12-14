@@ -135,4 +135,83 @@ const allClients = Array.from({ length: 18 }, (_, i) => ({
       </div>
     </div>
   </section>
+
+  <dialog id="pf-lightbox" class="pf-dialog" aria-label="Visualização ampliada da foto">
+    <button type="button" id="pf-close" class="pf-close" aria-label="Fechar visualização">✕</button>
+    <img id="pf-dialog-img" src="" alt="" />
+    <p id="pf-dialog-cap"></p>
+  </dialog>
 </BaseLayout>
+
+<style>
+  figure img[src^="/images/portfolio/"],
+  .grid-3 img[src^="/images/portfolio/"] {
+    cursor: zoom-in;
+    transition: transform 0.35s var(--ease-studio);
+  }
+  figure img[src^="/images/portfolio/"]:hover,
+  .grid-3 img[src^="/images/portfolio/"]:hover {
+    transform: scale(1.02);
+  }
+  .pf-dialog {
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-md);
+    background: #0a0d12;
+    color: #fff;
+    padding: 16px;
+    max-width: min(92vw, 900px);
+    max-height: 90vh;
+    margin: auto;
+  }
+  .pf-dialog::backdrop {
+    background: rgba(6, 8, 12, 0.86);
+    backdrop-filter: blur(4px);
+  }
+  .pf-dialog img {
+    max-height: 74vh;
+    width: auto;
+    margin: 0 auto;
+    border-radius: var(--radius-sm);
+  }
+  .pf-dialog p {
+    margin: 12px 0 0;
+    font-size: 0.92rem;
+    color: var(--ink-light-muted);
+    text-align: center;
+  }
+  .pf-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid var(--border-dark);
+    background: rgba(18, 23, 32, 0.9);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  const dlg = document.getElementById('pf-lightbox') as HTMLDialogElement | null;
+  const dlgImg = document.getElementById('pf-dialog-img') as HTMLImageElement | null;
+  const dlgCap = document.getElementById('pf-dialog-cap');
+  const closeBtn = document.getElementById('pf-close');
+
+  document.querySelectorAll<HTMLImageElement>('img[src*="/images/portfolio/"]').forEach((img) => {
+    img.addEventListener('click', () => {
+      if (!dlg || !dlgImg) return;
+      dlgImg.src = img.src;
+      dlgImg.alt = img.alt;
+      if (dlgCap) dlgCap.textContent = img.alt;
+      dlg.showModal();
+    });
+  });
+
+  closeBtn?.addEventListener('click', () => dlg?.close());
+  dlg?.addEventListener('click', (e) => {
+    if (e.target === dlg) dlg.close();
+  });
+</script>

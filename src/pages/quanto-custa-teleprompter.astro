@@ -89,12 +89,79 @@ const faqSchema = {
   </section>
 
   <section class="section section--white">
+    <div class="container" style="max-width: 960px;">
+      <span class="eyebrow">Simulador de escopo</span>
+      <h2 class="section-title" style="margin-bottom: 12px;">Monte o briefing do seu kit em 10 segundos</h2>
+      <p class="section-lead" style="margin-bottom: 28px;">
+        Selecione as características da sua produção para gerar o resumo exato do equipamento e receber o orçamento direto no WhatsApp.
+      </p>
+
+      <div class="kit-builder" id="kit-builder">
+        <div class="kb-grid">
+          <div class="kb-group">
+            <span class="kb-label">1. Tipo de montagem</span>
+            <div class="kb-options" data-kb="modelo">
+              <button type="button" class="kb-btn is-active" data-val="Câmera / Estúdio">Câmera / Estúdio</button>
+              <button type="button" class="kb-btn" data-val="Portátil ARRI Trinity (360°)">Portátil ARRI Trinity</button>
+              <button type="button" class="kb-btn" data-val="Presidencial (Palco)">Presidencial (Palco)</button>
+              <button type="button" class="kb-btn" data-val="De Chão (Dog House)">De Chão (Dog House)</button>
+            </div>
+          </div>
+
+          <div class="kb-group">
+            <span class="kb-label">2. Duração</span>
+            <div class="kb-options" data-kb="duracao">
+              <button type="button" class="kb-btn is-active" data-val="Diária padrão">Diária padrão</button>
+              <button type="button" class="kb-btn" data-val="Gravação rápida em estúdio">Estúdio rápido</button>
+              <button type="button" class="kb-btn" data-val="Múltiplos dias">Múltiplos dias</button>
+            </div>
+          </div>
+
+          <div class="kb-group">
+            <span class="kb-label">3. Pontos de leitura</span>
+            <div class="kb-options" data-kb="pontos">
+              <button type="button" class="kb-btn is-active" data-val="1 ponto de leitura">1 ponto</button>
+              <button type="button" class="kb-btn" data-val="2 pontos sincronizados">2 pontos</button>
+            </div>
+          </div>
+
+          <div class="kb-group">
+            <span class="kb-label">4. Região no RJ</span>
+            <div class="kb-options" data-kb="regiao">
+              <button type="button" class="kb-btn is-active" data-val="Barra / Recreio">Barra / Recreio</button>
+              <button type="button" class="kb-btn" data-val="Zona Sul">Zona Sul</button>
+              <button type="button" class="kb-btn" data-val="Centro">Centro</button>
+              <button type="button" class="kb-btn" data-val="Niterói / Grande RJ">Niterói / Grande RJ</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kb-summary">
+          <div>
+            <span class="kb-sum-label">Briefing pronto:</span>
+            <p id="kb-preview" class="kb-sum-text">Câmera / Estúdio · Diária padrão · 1 ponto de leitura · Barra / Recreio (com operador presencial e transporte inclusos).</p>
+          </div>
+          <a
+            id="kb-cta"
+            class="btn btn--primary"
+            href={waLink('Olá! Gostaria de cotação para: Câmera / Estúdio, Diária padrão, 1 ponto de leitura, região Barra / Recreio.')}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Receber valor no WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
     <div class="container" style="max-width: 860px;">
       <span class="eyebrow">Dúvidas sobre preço</span>
       <h2 class="section-title" style="margin-bottom: 24px;">Perguntas frequentes sobre orçamento</h2>
       <div style="display: grid; gap: 12px;">
         {faqs.map((item) => (
-          <details class="flat-card" style="padding: 18px 22px; background: var(--bg-light);">
+          <details class="flat-card" style="padding: 18px 22px; background: var(--surface-light);">
             <summary style="font-family: 'Outfit', sans-serif; font-weight: 600; cursor: pointer;">{item.q}</summary>
             <p style="margin-top: 10px; color: var(--ink-muted); font-size: 0.95rem;">{item.a}</p>
           </details>
@@ -109,3 +176,112 @@ const faqSchema = {
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .kit-builder {
+    background: var(--bg-light);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 28px;
+  }
+  .kb-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .kb-label {
+    display: block;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    color: var(--ink-dark);
+  }
+  .kb-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kb-btn {
+    background: #ffffff;
+    color: var(--ink-dark);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s var(--ease-studio);
+  }
+  .kb-btn:hover {
+    border-color: var(--accent);
+  }
+  .kb-btn.is-active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  .kb-summary {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .kb-sum-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .kb-sum-text {
+    font-size: 0.95rem;
+    color: var(--ink-dark);
+    font-weight: 500;
+    max-width: 560px;
+  }
+  @media (max-width: 720px) {
+    .kb-grid {
+      grid-template-columns: 1fr;
+    }
+    .kit-builder {
+      padding: 20px;
+    }
+  }
+</style>
+
+<script>
+  const state: Record<string, string> = {
+    modelo: 'Câmera / Estúdio',
+    duracao: 'Diária padrão',
+    pontos: '1 ponto de leitura',
+    regiao: 'Barra / Recreio',
+  };
+  const preview = document.getElementById('kb-preview');
+  const kbCta = document.getElementById('kb-cta') as HTMLAnchorElement | null;
+
+  document.querySelectorAll<HTMLElement>('.kb-options').forEach((group) => {
+    const key = group.dataset.kb || '';
+    group.querySelectorAll<HTMLButtonElement>('.kb-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        group.querySelectorAll('.kb-btn').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        state[key] = btn.dataset.val || '';
+        if (preview) {
+          preview.textContent = `${state.modelo} · ${state.duracao} · ${state.pontos} · ${state.regiao} (com operador presencial e transporte inclusos).`;
+        }
+        if (kbCta) {
+          const msg = `Olá! Gostaria de cotação para: ${state.modelo}, ${state.duracao}, ${state.pontos}, região ${state.regiao}.`;
+          kbCta.href = `https://wa.me/5521965910574?text=${encodeURIComponent(msg)}`;
+        }
+      });
+    });
+  });
+</script>

@@ -1,3 +1,9 @@
 https://www.teleprompterrio.com.br/* https://teleprompterrio.com.br/:splat 301!
 http://www.teleprompterrio.com.br/* https://teleprompterrio.com.br/:splat 301!
 http://teleprompterrio.com.br/* https://teleprompterrio.com.br/:splat 301!
+/sitemap.xml /sitemap-index.xml 301
+/wp-sitemap.xml /sitemap-index.xml 301
+/feed/ / 301
+/category/* / 301
+/contato/ /orcamento/ 301
+/contato /orcamento/ 301

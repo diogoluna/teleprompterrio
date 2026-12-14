@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+import { SITE } from '../../data/site';
+
+const articleSchema = {
+  '@type': 'TechArticle',
+  headline: 'Teleprompter Portátil em ARRI Trinity e Estabilizadores (360°)',
+  description: 'Como funciona a montagem de teleprompter portátil em ARRI Trinity mantendo a rotação completa da cabeça em 360° sem travar o movimento da câmera.',
+  author: { '@type': 'Organization', name: SITE.name },
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.domain },
+};
+---
+
+<BaseLayout
+  title="Teleprompter em ARRI Trinity (360°) | Teleprompter Rio"
+  description="Entenda como o teleprompter portátil da Teleprompter Rio monta no ARRI Trinity mantendo o giro de 360° da cabeça em gravações no Rio de Janeiro."
+  canonicalPath="/guias/teleprompter-arri-trinity-steadycam/"
+  breadcrumbs={[
+    { name: 'Início', url: `${SITE.domain}/` },
+    { name: 'Teleprompter para Câmera', url: `${SITE.domain}/teleprompter-para-gravacao/` },
+    { name: 'ARRI Trinity 360°', url: `${SITE.domain}/guias/teleprompter-arri-trinity-steadycam/` },
+  ]}
+  extraSchemas={[articleSchema]}
+>
+  <section class="section section--dark" style="padding-top: 56px; padding-bottom: 56px;">
+    <div class="container" style="max-width: 860px;">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Início</a><span aria-hidden="true">/</span>
+        <a href="/teleprompter-para-gravacao/">Para Câmera</a><span aria-hidden="true">/</span>
+        <span>ARRI Trinity 360°</span>
+      </nav>
+      <span class="eyebrow">Guia técnico de set</span>
+      <h1 style="font-size: clamp(2rem, 3.8vw, 2.9rem); margin-bottom: 16px;">
+        Teleprompter portátil em ARRI Trinity e estabilizadores
+      </h1>
+      <p class="section-lead">
+        Gravar planos-sequência em steadycam telescópico exige um conjunto de teleprompter leve que não limite o giro da cabeça nem desequilibre o rig.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container" style="max-width: 860px; display: grid; gap: 28px;">
+      <article class="flat-card">
+        <h2 style="font-size: 1.45rem; margin-bottom: 12px;">O desafio da rotação em 360° no ARRI Trinity</h2>
+        <p style="color: var(--ink-muted);">
+          Em sistemas convencionais de teleprompter de estúdio, o chassi largo e o peso frontal bloqueiam o movimento ou impedem que a cabeça do ARRI Trinity execute transições completas de baixo para cima e giros de 360°. Nosso teleprompter portátil foi selecionado exatamente para encaixar no conjunto mantendo a liberdade de movimento da cabeça sem colisão.
+        </p>
+      </article>
+
+      <article class="flat-card">
+        <h2 style="font-size: 1.45rem; margin-bottom: 12px;">Quando usar o kit portátil em movimento</h2>
+        <ul style="margin: 0; padding-left: 20px; color: var(--ink-muted); display: grid; gap: 8px;">
+          <li>Planos-sequência em comerciais e videoclipes onde o apresentador caminha diante da câmera.</li>
+          <li>Entradas ao vivo em programas de TV e transmissões com câmera em steadycam ou gimbal.</li>
+          <li>Gravações externas com mudanças rápidas de eixo sem necessidade de desmontar o conjunto.</li>
+        </ul>
+      </article>
+
+      <article class="flat-card">
+        <h2 style="font-size: 1.45rem; margin-bottom: 12px;">Operação sincronizada no set</h2>
+        <p style="color: var(--ink-muted);">
+          Mesmo com a câmera em movimento, nosso operador acompanha o ritmo da fala à distância, ajustando velocidade, tamanho de fonte e alterações de última hora sem interferir na operação do steadycam.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--dark" id="orcamento">
+    <div class="container" style="max-width: 820px;">
+      <QuoteForm defaultService="Câmera / Estúdio" heading="Cotar teleprompter portátil para ARRI Trinity ou câmera" />
+    </div>
+  </section>
+</BaseLayout>

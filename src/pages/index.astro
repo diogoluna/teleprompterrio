@@ -176,6 +176,10 @@ const steps = [
               <h3>Chegada antes da produção</h3>
               <p>Levamos, montamos, testamos e retiramos ao final para a equipe focar apenas na gravação.</p>
             </div>
+            <div class="diff-row">
+              <h3>Kit portátil compatível com ARRI Trinity</h3>
+              <p>Nosso teleprompter portátil encaixa no ARRI Trinity mantendo o giro completo da cabeça em 360° sem travar.</p>
+            </div>
           </div>
         </div>
 
@@ -188,6 +192,101 @@ const steps = [
                 <img src={logo.src} alt={logo.alt} width="140" height="64" loading="lazy" />
               </div>
             ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="eng-showcase">
+        <div class="eng-head">
+          <div>
+            <span class="eyebrow">Engenharia de set</span>
+            <h2 class="section-title">Escolha técnica por tipo de câmera ou palco</h2>
+          </div>
+          <div class="eng-tabs" role="tablist" aria-label="Configurações de teleprompter">
+            <button type="button" class="eng-tab is-active" role="tab" aria-selected="true" data-eng="trinity">Portátil · ARRI Trinity 360°</button>
+            <button type="button" class="eng-tab" role="tab" aria-selected="false" data-eng="cinema">Câmera Cinema & Broadcast</button>
+            <button type="button" class="eng-tab" role="tab" aria-selected="false" data-eng="presidencial">Presidencial em Púlpito</button>
+            <button type="button" class="eng-tab" role="tab" aria-selected="false" data-eng="chao">De Chão (Dog House)</button>
+          </div>
+        </div>
+
+        <div class="eng-panel is-active" data-eng-panel="trinity">
+          <div class="eng-info">
+            <span class="eng-badge">Movimento em steadycam telescópico</span>
+            <h3>Teleprompter Portátil para ARRI Trinity e Estabilizadores</h3>
+            <p>Projetado com baixo peso e perfil compacto para operar em estabilizadores e no ARRI Trinity mantendo a rotação completa da cabeça em 360°.</p>
+            <ul class="eng-specs">
+              <li><strong>Rotação livre:</strong> não limita o giro de 360° da cabeça do Trinity</li>
+              <li><strong>Vidro óptico 70/30:</strong> preserva nitidez e cor em lentes cinema</li>
+              <li><strong>Operação remota no set:</strong> técnico ajusta velocidade sem tocar no rig</li>
+            </ul>
+            <div class="eng-actions">
+              <a class="btn btn--primary" href={waLink('Olá! Preciso de teleprompter portátil para gravação com estabilizador / ARRI Trinity no RJ.')} target="_blank" rel="noopener noreferrer">Cotar kit portátil</a>
+              <a class="btn btn--secondary-dark" href="/guias/teleprompter-arri-trinity-steadycam/">Ler guia técnico</a>
+            </div>
+          </div>
+          <div class="eng-media">
+            <img src="/images/portfolio/prod-11.webp" alt="Teleprompter portátil montado em conjunto móvel de produção" width="540" height="675" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="eng-panel" data-eng-panel="cinema" hidden>
+          <div class="eng-info">
+            <span class="eng-badge">Estúdio, comerciais e TV</span>
+            <h3>Teleprompter de Lente para Câmeras Cinema, Broadcast e DSLR</h3>
+            <p>Acoplado direto à objetiva em tripé fluido profissional, permitindo que o apresentador ou ator fale olhando diretamente para a câmera.</p>
+            <ul class="eng-specs">
+              <li><strong>Compatibilidade:</strong> câmeras cinema, broadcast, mirrorless e DSLR</li>
+              <li><strong>Monitor Full HD dedicado:</strong> leitura nítida sem reflexo indesejado</li>
+              <li><strong>Edição instantânea:</strong> cortes e ajustes de texto entre takes</li>
+            </ul>
+            <div class="eng-actions">
+              <a class="btn btn--primary" href={waLink('Olá! Quero orçamento de Teleprompter para Câmera / Estúdio no RJ.')} target="_blank" rel="noopener noreferrer">Cotar para câmera</a>
+              <a class="btn btn--secondary-dark" href="/teleprompter-para-gravacao/">Ver página completa</a>
+            </div>
+          </div>
+          <div class="eng-media">
+            <img src="/images/portfolio/prod-03.webp" alt="Câmera cinema broadcast com teleprompter acoplado" width="540" height="540" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="eng-panel" data-eng-panel="presidencial" hidden>
+          <div class="eng-info">
+            <span class="eng-badge">Congressos, plenárias e palestras</span>
+            <h3>Teleprompter Presidencial com Par de Espelhos Discretos</h3>
+            <p>Duas hastes finas posicionadas à frente do púlpito. O palestrante alterna o olhar para toda a plateia mantendo o discurso natural e seguro.</p>
+            <ul class="eng-specs">
+              <li><strong>Vidro divisor óptico:</strong> transparente para o público e câmera</li>
+              <li><strong>Monitores de alto brilho:</strong> leitura clara mesmo sob luz forte de palco</li>
+              <li><strong>Passagem prévia:</strong> ajuste de fonte e velocidade antes da abertura</li>
+            </ul>
+            <div class="eng-actions">
+              <a class="btn btn--primary" href={waLink('Olá! Gostaria de orçamento para Teleprompter Presidencial no RJ.')} target="_blank" rel="noopener noreferrer">Cotar presidencial</a>
+              <a class="btn btn--secondary-dark" href="/guias/presidencial-ou-dog-house/">Presidencial x Dog House</a>
+            </div>
+          </div>
+          <div class="eng-media">
+            <img src="/images/portfolio/prod-02.webp" alt="Teleprompter presidencial montado em palco corporativo" width="540" height="675" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="eng-panel" data-eng-panel="chao" hidden>
+          <div class="eng-info">
+            <span class="eng-badge">Shows musicais e apresentadores</span>
+            <h3>Teleprompter de Chão (Dog House / Retorno de Palco)</h3>
+            <p>Monitores Full HD em gabinete angulado na boca de cena para shows, festivais e programas ao vivo onde não há púlpito fixo.</p>
+            <ul class="eng-specs">
+              <li><strong>Perfil baixo:</strong> zero hastes na linha do rosto ou câmeras frontais</li>
+              <li><strong>Operação ao vivo:</strong> acompanhamento de setlists, letras e roteiros</li>
+              <li><strong>Cabeamento limpo:</strong> passagem discreta e segura no palco</li>
+            </ul>
+            <div class="eng-actions">
+              <a class="btn btn--primary" href={waLink('Olá! Preciso de orçamento para Teleprompter de Chão (Dog House) no RJ.')} target="_blank" rel="noopener noreferrer">Cotar de chão</a>
+              <a class="btn btn--secondary-dark" href="/teleprompter-de-chao/">Ver página completa</a>
+            </div>
+          </div>
+          <div class="eng-media">
+            <img src="/images/portfolio/prod-01.webp" alt="Teleprompter de chão montado em boca de cena de teatro" width="540" height="675" loading="lazy" />
           </div>
         </div>
       </div>
@@ -589,4 +688,136 @@ const steps = [
       grid-column: span 1;
     }
   }
+
+  .eng-showcase {
+    margin-top: 64px;
+    padding-top: 52px;
+    border-top: 1px solid var(--border-dark);
+  }
+  .eng-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  .eng-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .eng-tab {
+    background: rgba(244, 243, 239, 0.05);
+    color: var(--ink-light-muted);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s var(--ease-studio);
+  }
+  .eng-tab:hover {
+    border-color: var(--accent-bright);
+    color: #ffffff;
+  }
+  .eng-tab.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .eng-panel {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 36px;
+    align-items: center;
+    background: var(--surface-dark);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-md);
+    padding: 32px;
+  }
+  .eng-panel[hidden] {
+    display: none;
+  }
+  .eng-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent-bright);
+    margin-bottom: 10px;
+  }
+  .eng-info h3 {
+    font-size: 1.55rem;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+  .eng-info p {
+    color: var(--ink-light-muted);
+    margin-bottom: 18px;
+  }
+  .eng-specs {
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    color: var(--ink-light);
+    font-size: 0.94rem;
+  }
+  .eng-specs li {
+    padding-left: 16px;
+    position: relative;
+  }
+  .eng-specs li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 6px;
+    height: 6px;
+    background: var(--accent-bright);
+    border-radius: 999px;
+  }
+  .eng-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .eng-media img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-dark);
+  }
+  @media (max-width: 860px) {
+    .eng-panel {
+      grid-template-columns: 1fr;
+      padding: 22px;
+    }
+  }
 </style>
+
+<script>
+  const engTabs = document.querySelectorAll<HTMLButtonElement>('.eng-tab');
+  const engPanels = document.querySelectorAll<HTMLElement>('.eng-panel');
+  engTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.eng;
+      engTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      engPanels.forEach((p) => {
+        const show = p.dataset.engPanel === target;
+        p.hidden = !show;
+        p.classList.toggle('is-active', show);
+      });
+    });
+  });
+</script>
