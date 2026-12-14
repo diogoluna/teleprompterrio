@@ -77,7 +77,7 @@ export const SERVICES: ServiceItem[] = [
     idealFor: 'Comerciais de TV e vídeos corporativos em estúdio.',
     included: [
       'Espelho óptico acoplado à lente sem perda de nitidez',
-      'Compatível com câmeras cinema e sistemas DSLR ou mirrorless',
+      'Compatível com câmeras cinema, DSLR, mirrorless e ARRI Trinity (360°)',
       'Tripé fluido profissional com monitor Full HD dedicado',
       'Operador ajusta velocidade e edita falas entre takes',
     ],

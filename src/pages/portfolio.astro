@@ -2,6 +2,27 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, waLink } from '../data/site';
 
+const recentGallery = [
+  { src: '/images/portfolio/prod-01.webp', alt: 'Teleprompter de chão (dog house) em show no teatro para Catto e Assucena', tag: 'Show e Teatro' },
+  { src: '/images/portfolio/prod-02.webp', alt: 'Teleprompter presidencial em convenção Prudential Jovens Visionários', tag: 'Convenção Corporativa' },
+  { src: '/images/portfolio/prod-03.webp', alt: 'Câmera cinema broadcast com teleprompter acoplado à objetiva', tag: 'Broadcast / Cinema' },
+  { src: '/images/portfolio/prod-04.webp', alt: 'Teleprompter presidencial com hastes discretas em evento', tag: 'Presidencial' },
+  { src: '/images/portfolio/prod-05.webp', alt: 'Câmera cinema vermelha em estúdio com teleprompter de lente', tag: 'Estúdio Cinema' },
+  { src: '/images/portfolio/prod-06.webp', alt: 'Teleprompter portátil acoplado em câmera de cinema no estabilizador com giro livre', tag: 'Portátil / Movimento' },
+  { src: '/images/portfolio/prod-07.webp', alt: 'Palestrante em púlpito utilizando teleprompter presidencial', tag: 'Plenária' },
+  { src: '/images/portfolio/prod-08.webp', alt: 'Teleprompter presidencial em palco do evento Vibra DEZtaque', tag: 'Evento Vibra' },
+  { src: '/images/portfolio/prod-09.webp', alt: 'Púlpito e duplo espelho presidencial no programa DEZtaque Vibra', tag: 'Palco Corporativo' },
+  { src: '/images/portfolio/prod-10.webp', alt: 'Teleprompter portátil em câmera montada em estabilizador com rotação de 360°', tag: 'ARRI Trinity / 360°' },
+  { src: '/images/portfolio/prod-11.webp', alt: 'Teleprompter portátil compatível com ARRI Trinity em set de produção externa', tag: 'ARRI Trinity / Set' },
+  { src: '/images/portfolio/prod-12.webp', alt: 'Gravação de entrevista em escritório com teleprompter na lente', tag: 'Entrevista / Corp' },
+  { src: '/images/portfolio/prod-13.webp', alt: 'Câmera de estúdio com monitor superior e teleprompter calibrado', tag: 'Estúdio RJ' },
+  { src: '/images/portfolio/prod-14.webp', alt: 'Teleprompter acoplado em câmera broadcast no set de gravação', tag: 'Câmera Broadcast' },
+  { src: '/images/portfolio/prod-15.webp', alt: 'Gravação de evento ao vivo com operador de câmera e teleprompter', tag: 'Evento ao Vivo' },
+  { src: '/images/portfolio/prod-16.webp', alt: 'Apresentadora em gravação de estúdio lendo no teleprompter', tag: 'Apresentação' },
+  { src: '/images/portfolio/prod-17.webp', alt: 'Bastidores com notebook do operador ajustando roteiro em tempo real', tag: 'Operação ao Vivo' },
+  { src: '/images/portfolio/prod-18.webp', alt: 'Auditório amplo montado com dois kits de teleprompter presidencial', tag: 'Auditório' },
+];
+
 const gallery = [
   { src: '/images/portfolio/evento-02.webp', alt: 'Gravação comercial em estúdio com teleprompter acoplado à câmera' },
   { src: '/images/portfolio/evento-03.webp', alt: 'Teleprompter em tripé dolly diante de palco iluminado no Rio' },
@@ -56,23 +77,52 @@ const allClients = Array.from({ length: 18 }, (_, i) => ({
   </section>
 
   <section class="section section--paper">
-    <div class="container grid-3">
-      {gallery.map((img) => (
-        <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-light); background: #fff;">
-          <img
-            src={img.src}
-            alt={img.alt}
-            width="480"
-            height="360"
-            loading="lazy"
-            style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover;"
-          />
-        </div>
-      ))}
+    <div class="container">
+      <span class="eyebrow">Registros recentes</span>
+      <h2 class="section-title" style="margin-bottom: 28px;">No set, no palco e em movimento</h2>
+      <div class="grid-3">
+        {recentGallery.map((img) => (
+          <figure style="margin: 0; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-light); background: #fff;">
+            <img
+              src={img.src}
+              alt={img.alt}
+              width="480"
+              height="600"
+              loading="lazy"
+              style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block;"
+            />
+            <figcaption style="padding: 12px 16px; font-size: 0.9rem; color: var(--text-muted); border-top: 1px solid var(--border-light);">
+              <strong style="color: var(--text-dark); display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px;">{img.tag}</strong>
+              {img.alt}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="section section--white">
+  <section class="section section--white" style="padding-top: 32px;">
+    <div class="container">
+      <span class="eyebrow">Arquivo de estúdio e palco</span>
+      <h2 class="section-title" style="margin-bottom: 28px;">Mais produções operadas no Rio</h2>
+      <div class="grid-3">
+        {gallery.map((img) => (
+          <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-light); background: #fff;">
+            <img
+              src={img.src}
+              alt={img.alt}
+              width="480"
+              height="360"
+              loading="lazy"
+              style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
     <div class="container">
       <span class="eyebrow">Marcas e produtoras</span>
       <h2 class="section-title" style="margin-bottom: 28px;">Clientes atendidos</h2>
