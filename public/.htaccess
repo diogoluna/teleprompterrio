@@ -10,12 +10,23 @@ RewriteRule ^(.*)$ https://teleprompterrio.com.br/$1 [R=301,L]
 # 2. Redirects legados do WordPress (?p=1 e ?cat=1)
 RewriteCond %{QUERY_STRING} (^|&)(p|cat)=1(&|$) [NC]
 RewriteRule ^$ https://teleprompterrio.com.br/? [R=301,L]
+
+# 3. Redirects 301 de sitemaps e rotas legadas
+RewriteRule ^sitemap\.xml$ /sitemap-index.xml [R=301,L]
+RewriteRule ^wp-sitemap\.xml$ /sitemap-index.xml [R=301,L]
+RewriteRule ^contato/?$ /orcamento/ [R=301,L]
+RewriteRule ^feed/?$ / [R=301,L]
+RewriteRule ^category/.*$ / [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>
 Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_mime.c>
+AddType font/woff2 .woff2
 </IfModule>
 
 <IfModule mod_expires.c>
@@ -25,6 +36,7 @@ ExpiresByType image/avif "access plus 1 year"
 ExpiresByType image/png "access plus 1 year"
 ExpiresByType image/jpeg "access plus 1 year"
 ExpiresByType image/svg+xml "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
 ExpiresByType text/css "access plus 1 year"
 ExpiresByType application/javascript "access plus 1 year"
 </IfModule>

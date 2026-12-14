@@ -6,27 +6,39 @@ import { SITE, waLink } from '../data/site';
 const regions = [
   {
     name: 'Barra da Tijuca & Recreio',
-    desc: 'Centros de convenções (como Riocentro), hotéis corporativos, produtoras de vídeo e estúdios.',
+    desc: 'Atendimento frequente no Riocentro, Cidade das Artes, hotéis corporativos da Orla e Avenida das Américas, além de produtoras de vídeo e estúdios de gravação em Jacarepaguá e Barra.',
+    linkText: 'Ver teleprompter para eventos',
+    linkHref: '/teleprompter-para-eventos/',
   },
   {
     name: 'Zona Sul',
-    desc: 'Botafogo, Copacabana, Ipanema, Leblon, Flamengo e Gávea — eventos em hotéis, teatros e sets em locação.',
+    desc: 'Botafogo, Copacabana, Ipanema, Leblon, Flamengo, Jardim Botânico e Gávea — eventos em hotéis de grande porte, teatros, casas de show e gravações executivas em locações e escritórios.',
+    linkText: 'Ver teleprompter presidencial',
+    linkHref: '/teleprompter-presidencial/',
   },
   {
-    name: 'Centro do Rio',
-    desc: 'Auditórios empresariais, instituições financeiras, tribunais, teatros e sedes corporativas.',
+    name: 'Centro do Rio & Região Portuária',
+    desc: 'Auditórios empresariais na Avenida Rio Branco, Pier Mauá, instituições financeiras, tribunais, teatros e sedes corporativas com exigência de montagem antecipada.',
+    linkText: 'Ver operador especializado',
+    linkHref: '/operador-de-teleprompter/',
   },
   {
     name: 'Zona Norte & Zona Oeste',
-    desc: 'Gravações externas, estúdios independentes, eventos universitários e produções musicais.',
+    desc: 'Gravações externas, estúdios independentes, campanhas institucionais, eventos universitários e produções musicais com montagem rápida.',
+    linkText: 'Ver teleprompter para câmera',
+    linkHref: '/teleprompter-para-gravacao/',
   },
   {
     name: 'Niterói & São Gonçalo',
-    desc: 'Eventos corporativos, gravações institucionais e palcos culturais na Região Leste Fluminense.',
+    desc: 'Eventos corporativos, gravações institucionais, teatros e palcos culturais na Região Leste Fluminense com transporte e operador inclusos.',
+    linkText: 'Ver teleprompter de chão',
+    linkHref: '/teleprompter-de-chao/',
   },
   {
-    name: 'Região Metropolitana e Interior',
-    desc: 'Consulte nossa disponibilidade logística para Duque de Caxias, Nova Iguaçu, Petrópolis e Região dos Lagos.',
+    name: 'Região Metropolitana e Interior do RJ',
+    desc: 'Consulte nossa disponibilidade logística para Duque de Caxias, Nova Iguaçu, Petrópolis, Itaipava, Búzios e Região dos Lagos para diárias ou múltiplos dias.',
+    linkText: 'Simular escopo do kit',
+    linkHref: '/quanto-custa-teleprompter/',
   },
 ];
 ---
@@ -66,9 +78,12 @@ const regions = [
   <section class="section section--paper">
     <div class="container grid-3">
       {regions.map((r) => (
-        <div class="flat-card">
-          <h2 style="font-size: 1.25rem; margin-bottom: 10px;">{r.name}</h2>
-          <p style="color: var(--ink-muted); font-size: 0.95rem;">{r.desc}</p>
+        <div class="flat-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+          <div>
+            <h2 style="font-size: 1.25rem; margin-bottom: 10px;">{r.name}</h2>
+            <p style="color: var(--ink-muted); font-size: 0.95rem;">{r.desc}</p>
+          </div>
+          <a href={r.linkHref} style="color: var(--accent); font-weight: 600; font-size: 0.9rem;">{r.linkText} →</a>
         </div>
       ))}
     </div>
