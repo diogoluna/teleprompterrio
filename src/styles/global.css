@@ -308,15 +308,24 @@ p {
   border-color: rgba(0, 122, 82, 0.45);
   transform: translateY(-2px);
 }
-.section--dark .grid-2 > *,
-.grid-3 > *,
-.grid-4 > * {
-  min-width: 0;
-}
-
-.flat-card {
+.section--dark .flat-card {
   background-color: var(--surface-dark);
   border-color: var(--border-dark);
+  color: var(--ink-light);
+}
+.section--dark .flat-card h1,
+.section--dark .flat-card h2,
+.section--dark .flat-card h3,
+.section--dark .flat-card h4,
+.section--dark h1,
+.section--dark h2,
+.section--dark h3,
+.section--dark h4 {
+  color: #ffffff;
+}
+.section--dark .flat-card p,
+.section--dark .flat-card li {
+  color: var(--ink-light-muted);
 }
 .section--dark .flat-card:hover {
   border-color: rgba(34, 211, 150, 0.45);
